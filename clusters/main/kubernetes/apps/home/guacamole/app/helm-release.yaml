@@ -72,6 +72,8 @@ spec:
                 # At 10, CrowdSec bans first (at the edge, for every app, 4h); Guacamole's
                 # own ban stays as a backstop for slower attempts.
                 BAN_MAX_INVALID_ATTEMPTS: "10"
+                # CVE-2026-114938 (Java4Shell): the image ships Java 21.0.7; drop when a patched image is out
+                CATALINA_OPTS: "-XX:-UseBASE64Intrinsics"
     # Guacamole's default log lines have no date, which CrowdSec's
     # corvese/apache-guacamole-logs parser requires. This logback.xml adds an
     # ISO 8601 UTC timestamp; everything else stays as default (INFO, to stdout).
