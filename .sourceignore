@@ -1,4 +1,0 @@
-# `clustertool init` re-copies any embedded file that is missing, so deleted
-# nginx folders come back on the next init. Hide them from Flux instead.
-kubernetes/apps/networking/nginx-internal/
-kubernetes/apps/networking/nginx-external/

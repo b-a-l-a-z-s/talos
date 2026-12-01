@@ -19,3 +19,14 @@ HOW_TO.md
 HANDOFF.md
 .claude
 _gsdata_
+# clustertool init re-copies template apps we run elsewhere or not at all
+/kubernetes/apps/networking/envoy-gateway/
+/kubernetes/apps/networking/blocky/
+/kubernetes/apps/other/
+/kubernetes/apps/system/clusterissuer/
+/kubernetes/apps/system/metallb-config/
+/kubernetes/apps/system/cnpg-system/
+/kubernetes/apps/system/valkey-operator/
+/kubernetes/repositories/helm/cnpg.yaml
+/kubernetes/repositories/oci/envoy-gateway.yaml
+/kubernetes/repositories/oci/valkey-operator.yaml
