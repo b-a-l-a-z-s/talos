@@ -81,7 +81,7 @@ spec:
               command: ["sh", "-c"]
               args:
                 - >-
-                  pip install -q --disable-pip-version-check --target /tmp/pkgs instaloader==4.16rc1
+                  pip install -q --disable-pip-version-check --target /tmp/pkgs instaloader==4.16.1
                   && python /scripts/run.py
               env:
                 HOME: /tmp
