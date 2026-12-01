@@ -1,13 +1,13 @@
 ---
 # CI configuration for .github/workflows/helmrelease-test.yaml.
 # canaryHelmRelease: tested whenever the CI tooling itself changes.
-# dummyEnv: placeholder values for the ${VARS} that Flux normally substitutes from cluster-settings.
+# dummyEnv: placeholder values for the ${VARS} that Flux normally substitutes from cluster-secrets.
 #   Formats matter (URLs, IPs, CIDRs); secrets can be any string. Unlisted vars stay literal ${VAR}.
 # skipList: HelmRelease directories that can't run in a throwaway k3d cluster. A PR that changes
 #   one gets the "needs-manual-merge" label and is never auto-merged (nothing was tested),
 #   unless the directory is also listed in automergeUntested.
 
-canaryHelmRelease: clusters/main/kubernetes/observability/kromgo/app/helm-release.yaml
+canaryHelmRelease: kubernetes/apps/observability/kromgo/app/helm-release.yaml
 
 dummyEnv:
   DOMAIN_0: dummy.local
@@ -94,21 +94,21 @@ dummyEnv:
 
 skipList:
   # Cluster plumbing a k3d cluster can't run, or that would fight with it
-  - clusters/main/kubernetes/kube-system/cilium/app
-  - clusters/main/kubernetes/system/longhorn/app
-  - clusters/main/kubernetes/system/generic-device-plugin/app
-  - clusters/main/kubernetes/system/system-upgrade/tuppr/app
-  - clusters/main/kubernetes/flux-system/flux-instance/app
-  - clusters/main/kubernetes/flux-system/flux-operator/app
+  - kubernetes/apps/kube-system/cilium/app
+  - kubernetes/apps/system/longhorn/app
+  - kubernetes/apps/system/generic-device-plugin/app
+  - kubernetes/apps/system/system-upgrade/tuppr/app
+  - kubernetes/apps/flux-system/flux-instance/app
+  - kubernetes/apps/flux-system/flux-operator/app
   # Need real external credentials to start
-  - clusters/main/kubernetes/apps/security/cloudflared/app
-  - clusters/main/kubernetes/apps/security/tailscale/app
-  - clusters/main/kubernetes/apps/security/tailscale-operator/app
+  - kubernetes/apps/security/cloudflared/app
+  - kubernetes/apps/security/tailscale/app
+  - kubernetes/apps/security/tailscale-operator/app
 
 # skipList entries whose updates are auto-merged anyway, untested (major updates stay manual)
 automergeUntested:
-  - clusters/main/kubernetes/system/generic-device-plugin/app
-  - clusters/main/kubernetes/system/system-upgrade/tuppr/app
-  - clusters/main/kubernetes/apps/security/cloudflared/app
-  - clusters/main/kubernetes/apps/security/tailscale/app
-  - clusters/main/kubernetes/apps/security/tailscale-operator/app
+  - kubernetes/apps/system/generic-device-plugin/app
+  - kubernetes/apps/system/system-upgrade/tuppr/app
+  - kubernetes/apps/security/cloudflared/app
+  - kubernetes/apps/security/tailscale/app
+  - kubernetes/apps/security/tailscale-operator/app

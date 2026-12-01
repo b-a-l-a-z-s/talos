@@ -140,16 +140,14 @@ Namespaces alone don't stop pods from reaching each other, so the apps get a `ne
 
 ci/                   # Dummy values and skip list for the HelmRelease test
 
-clusters/
-└── main/
-    ├── flux-entry/   # Flux entry point: SOPS decryption and cluster-settings substitution for every Kustomization
-    ├── kubernetes/   # Applications and Kubernetes workloads (apps, core, networking, observability, system, …)
-    ├── secrets/      # SOPS-encrypted cluster-wide settings
-    └── talos/        # Talos Linux machine and cluster configuration
+kubernetes/
+├── apps/             # Apps and workloads by namespace group (system, networking, observability, home, media, …)
+├── components/       # Shared Kustomize components (backup credentials)
+├── config/           # SOPS-encrypted cluster-wide settings (cluster-secrets)
+├── flux-entry/       # Flux entry point: SOPS decryption and cluster-secrets substitution for every Kustomization
+└── repositories/     # Flux HelmRepository and OCIRepository sources
 
-repositories/
-├── helm/             # Flux HelmRepository sources
-└── oci/              # Flux OCIRepository sources
+talos/                # Talos Linux machine and cluster configuration
 
 scripts/              # Helpers that run outside the cluster: Cloudflare Workers, Proxmox, and TrueNAS
 ~~~
@@ -163,7 +161,7 @@ All secrets and credentials are stored in this repository **encrypted with SOPS*
 - Secrets are committed to Git in encrypted form
 - Decryption happens inside the cluster via FluxCD
 - Decryption keys are managed externally and are never stored in Git
-- Each app keeps its own secrets next to it (`*.secret.yaml`); cluster-wide values live in `cluster-settings`
+- Each app keeps its own secrets next to it (`*.secret.yaml`); cluster-wide values live in `cluster-secrets`
 - Secret values never end up in HelmRelease objects: Flux fills them into a per-app Secret that the HelmRelease reads via `valuesFrom`
 - A pre-commit hook refuses commits that contain unencrypted secrets
 - This enables full GitOps workflows without exposing sensitive data
