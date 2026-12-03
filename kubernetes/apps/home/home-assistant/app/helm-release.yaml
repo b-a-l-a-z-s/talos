@@ -60,6 +60,12 @@ spec:
               enabled: true
               trigger:
                 schedule: 31 0 * * *
+      media:
+        enabled: true
+        type: nfs
+        server: 192.168.1.49
+        path: /mnt/main/apps/home-assistant
+        mountPath: /media
     homeassistant:
       trusted_proxies:
         - 172.16.0.0/16
