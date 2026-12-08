@@ -48,9 +48,6 @@ spec:
       namespace: deemix2
     - kind: HelmRelease
       name: "*"
-      namespace: ext-garage
-    - kind: HelmRelease
-      name: "*"
       namespace: ext-jetkvm
     - kind: HelmRelease
       name: "*"
