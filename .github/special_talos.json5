@@ -34,7 +34,7 @@
         "description": ["Label minor updates for auto-merge, except critical components"],
         "matchUpdateTypes": ["minor"],
         "matchPackageNames": [
-          "!/siderolabs/", "!/flux-operator/", "!/flux-instance/", "!/longhorn/", "!/cilium/",
+          "!/siderolabs/", "!/flux-operator/", "!/flux-instance/", "!/flux2/", "!/longhorn/", "!/cilium/",
           "!/k3s-io/", "!/k3d-io/", "!/metallb/", "!/volsync/", "!/gatus/", "!/blocky/",
           "!/kromgo/", "!/metrics-server/", "!/node-feature-discovery/",
           "!/traefik/", "!/cert-manager/", "!/cloudnative-pg/"
@@ -45,7 +45,7 @@
         "description": ["Critical components: minor updates need a manual merge"],
         "matchUpdateTypes": ["minor"],
         "matchPackageNames": [
-          "/siderolabs/", "/flux-operator/", "/flux-instance/", "/longhorn/", "/cilium/",
+          "/siderolabs/", "/flux-operator/", "/flux-instance/", "/flux2/", "/longhorn/", "/cilium/",
           "/k3s-io/", "/k3d-io/", "/metallb/", "/volsync/", "/gatus/", "/blocky/",
           "/kromgo/", "/metrics-server/", "/node-feature-discovery/",
           "/traefik/", "/cert-manager/", "/cloudnative-pg/"
@@ -57,7 +57,7 @@
         "description": ["Label patch updates for auto-merge, except Talos, Flux, the CI cluster and CloudNativePG"],
         "matchUpdateTypes": ["patch"],
         "matchPackageNames": [
-          "!/siderolabs/", "!/flux-operator/", "!/flux-instance/", "!/k3s-io/", "!/k3d-io/",
+          "!/siderolabs/", "!/flux-operator/", "!/flux-instance/", "!/flux2/", "!/k3s-io/", "!/k3d-io/",
           "!/cloudnative-pg/"
         ],
         "addLabels": ["automerge"]
@@ -65,7 +65,7 @@
       {
         "description": ["Talos, Flux and the CI cluster: patch updates need a manual merge"],
         "matchUpdateTypes": ["patch"],
-        "matchPackageNames": ["/siderolabs/", "/flux-operator/", "/flux-instance/", "/k3s-io/", "/k3d-io/"],
+        "matchPackageNames": ["/siderolabs/", "/flux-operator/", "/flux-instance/", "/flux2/", "/k3s-io/", "/k3d-io/"],
         "automerge": false,
         "addLabels": ["needs-manual-merge"]
       },
