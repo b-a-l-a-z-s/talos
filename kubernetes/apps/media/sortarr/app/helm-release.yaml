@@ -51,7 +51,7 @@ spec:
     proxyImage:
       repository: docker.io/library/traefik
       pullPolicy: IfNotPresent
-      tag: v3.8.2@sha256:085b2d802014a3bc80d592ed52a27375735e93b6041c72bac6f1479e1a7118da
+      tag: v3.8.2@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531
     # traefik-internal reaches a Traefik sidecar, so Sortarr always sees 127.0.0.1 as its proxy
     service:
       main:
