@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: profilarr
-      version: 6.0.1
+      version: 6.1.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
