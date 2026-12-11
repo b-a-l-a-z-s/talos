@@ -67,11 +67,13 @@ spec:
                 - "192.168.0.0/16"
                 - "10.0.0.0/8"
                 - "172.16.0.0/12"
-        # Delete agent registrations that haven't been seen for 7 days (left by restarted pods)
+        # Delete agent and bouncer registrations that haven't been seen for 7 days (left by restarted pods)
         db_config:
           flush:
             agents_autodelete:
               login_password: 7d
+            bouncers_autodelete:
+              api_key: 7d
       parsers:
         s01-parse:
           # Seerr renamed its failed sign-in messages and adds a userId field, so the
