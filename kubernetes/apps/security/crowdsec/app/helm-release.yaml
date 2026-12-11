@@ -47,6 +47,10 @@ spec:
                             cscli lapi register --machine "$USERNAME-$(date +%s)" -u "$LAPI_URL" --token "$REGISTRATION_TOKEN"; } &&
                             cp /etc/crowdsec/local_api_credentials.yaml /tmp_config/local_api_credentials.yaml
   values:
+    # Ahead of the chart (0.24.3 ships v1.8.2) for the WAF body-decompression fix; drop when the chart catches up
+    image:
+      repository: crowdsecurity/crowdsec
+      tag: v1.8.3@sha256:e89986940647f740f7ffd617e2d46d1a4032538bd1a9b3c24c94efb750093bda
     # Talos runs containerd
     container_runtime: containerd
     config:
