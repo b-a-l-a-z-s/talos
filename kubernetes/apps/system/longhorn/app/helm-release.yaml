@@ -27,6 +27,8 @@ spec:
       # Max (default 8 s): ride out disk stalls instead of faulting single-replica volumes
       engineReplicaTimeout: "30"
       storageReservedPercentageForDefaultDisk: "10"
+      # Upgrade volume engines automatically after Longhorn upgrades, one at a time
+      concurrentAutomaticEngineUpgradePerNodeLimit: "1"
     persistence:
       # Set to false to pick another CSI as default
       defaultClass: true
