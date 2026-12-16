@@ -1,0 +1,83 @@
+---
+# Weekly etcd defrag: Talos never defragments, so freed space piles up (etcdDatabaseHighFragmentationRatio).
+# Uses an os:operator talosconfig (talosctl config new --roles os:operator), see talosconfig.secret.yaml.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: etcd-defrag
+  namespace: etcd-defrag
+spec:
+  schedule: "0 13 * * 0"
+  timeZone: Europe/Brussels
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            - name: defrag
+              image: ghcr.io/siderolabs/talosctl:v1.14.8@sha256:b57594815969e7dcd4e3bf59b4da39a23902217fdcc6f0cc1924dac17482883f
+              args: ["--talosconfig", "/talos/talosconfig", "-n", "192.168.1.35", "-e", "192.168.1.35", "etcd", "defrag"]
+              env:
+                - name: HOME
+                  value: /tmp
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: talosconfig
+                  mountPath: /talos
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          containers:
+            # Logs the size after the defrag
+            - name: status
+              image: ghcr.io/siderolabs/talosctl:v1.14.8@sha256:b57594815969e7dcd4e3bf59b4da39a23902217fdcc6f0cc1924dac17482883f
+              args: ["--talosconfig", "/talos/talosconfig", "-n", "192.168.1.35", "-e", "192.168.1.35", "etcd", "status"]
+              env:
+                - name: HOME
+                  value: /tmp
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: talosconfig
+                  mountPath: /talos
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: talosconfig
+              secret:
+                secretName: etcd-defrag-talosconfig
+            - name: tmp
+              emptyDir: {}

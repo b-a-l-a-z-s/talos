@@ -14,3 +14,5 @@ resources:
   - volsync/ks.yaml
   # Exposes /dev/net/tun as truecharts.org/tun for gluetun VPN sidecars
   - generic-device-plugin/ks.yaml
+  # Weekly talosctl etcd defrag (os:operator cert)
+  - etcd-defrag/ks.yaml

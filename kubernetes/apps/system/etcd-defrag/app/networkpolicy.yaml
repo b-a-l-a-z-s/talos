@@ -1,0 +1,17 @@
+---
+# Only the node's Talos API (apid); no DNS needed, talosctl dials the node IP.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: etcd-defrag-talos-api
+  namespace: etcd-defrag
+spec:
+  endpointSelector: {}
+  ingress: []
+  egress:
+    - toEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "50000"
+              protocol: TCP
