@@ -131,6 +131,12 @@
         "dependencyDashboardApproval": true
       },
       {
+        // Talos 1.14 supports Kubernetes up to 1.37; raise to <1.39 once the node runs Talos 1.15
+        "description": ["Kubernetes: stay below 1.38 until Talos 1.15"],
+        "matchPackageNames": ["ghcr.io/siderolabs/kubelet"],
+        "allowedVersions": "<1.38"
+      },
+      {
         "description": ["Python Docker image: manual merge only"],
         "matchPackageNames": ["docker.io/library/python"],
         "automerge": false,
