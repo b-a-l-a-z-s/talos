@@ -50,7 +50,7 @@ spec:
     image:
       repository: ghcr.io/lycheeorg/lychee
       pullPolicy: IfNotPresent
-      tag: v7.13.1@sha256:836e3bb22f02295180b92d382191954845df9993bb73f81e71d394bf0dd0ece1
+      tag: v7.13.2@sha256:c9d10c05c4b287aac0e7f10dcb5326ab7c1a7c10e525db9228be2285e1c6318b
     securityContext:
       container:
         # The entrypoint starts as root, then drops to www-data (PUID/PGID) via gosu
