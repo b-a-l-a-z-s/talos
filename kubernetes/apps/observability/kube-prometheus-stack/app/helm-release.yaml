@@ -29,6 +29,9 @@ spec:
     defaultRules:
       rules:
         kubeApiserverAvailability: false
+      # Hovers around 50% between the weekly etcd-defrag runs, so it fires every other day
+      disabled:
+        etcdDatabaseHighFragmentationRatio: true
 
     # Needed for the Alerts badge (alertmanager_alerts) and the Watchdog heartbeat.
     # Alerts go to Discord and the Watchdog to healthchecks.io: see app/alertmanagerconfig.yaml.
