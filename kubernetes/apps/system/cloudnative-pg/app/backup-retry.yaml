@@ -58,7 +58,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: retry
-              image: alpine/kubectl:1.38.0@sha256:324ee49e89ee392716f9a7a997ba3aaef6f829bf5a202751097f115c30bbf551
+              image: alpine/kubectl:1.38.0@sha256:e76e68c8b9f3423f08ac5b601bccf1b15c7e1cc9e02bab147ac3fb064d7f4569
               env:
                 - name: HOME
                   value: /tmp
