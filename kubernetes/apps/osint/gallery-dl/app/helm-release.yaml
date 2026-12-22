@@ -29,7 +29,7 @@ spec:
     image:
       repository: docker.io/mikf123/gallery-dl
       pullPolicy: IfNotPresent
-      tag: 2026.12.22@sha256:a6164d4013153c9d44aa572c57ca8dc63642a717810a7e88c8abc1d9bd6fda87
+      tag: 2026.12.22@sha256:607d929adef06232e4d53db294b60fb0c4df032db15e3f8a2c9594ab7ffb42f7
     resources:
       limits:
         memory: 1Gi
