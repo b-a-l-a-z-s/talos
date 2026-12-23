@@ -127,6 +127,7 @@ spec:
                 PAPERLESS_OCR_LANGUAGE: "eng"
                 PAPERLESS_OCR_LANGUAGES: "eng"
                 PAPERLESS_URL: "https://docs.${DOMAIN_0}"
+                PAPERLESS_ALLOWED_HOSTS: "paperless-ngx.paperless-ngx.svc.cluster.local"
                 PAPERLESS_CSRF_TRUSTED_ORIGINS: "https://*.${DOMAIN_0}"
                 PAPERLESS_EMAIL_PARSE_DEFAULT_LAYOUT: "3"
     ingress:
