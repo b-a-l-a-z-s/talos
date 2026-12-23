@@ -42,7 +42,7 @@ spec:
     TZ: Europe/Brussels
     image:
       repository: ghcr.io/bambanah/deemix
-      tag: v4.8.0@sha256:aff6120619685b339a704b49bec13469684dbec2c7e39cd7bdf0014217dd1d0a
+      tag: v5.0.2@sha256:66f169a53222ea3882d2af4701235e2299e65abfa5226b55e3ec430f7d5c4282
     workload:
       main:
         podSpec:
