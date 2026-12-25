@@ -20,7 +20,7 @@ spec:
     image:
       repository: docker.io/soxoj/maigret
       pullPolicy: IfNotPresent
-      tag: web@sha256:5be3f0067a0f0928db1d7e77b44d2d5f3deee23a2dfc822beab5317701a465ff
+      tag: web@sha256:6290454558b158b15d1f90e23b91164bfe40d11fc68980979c2806b3b378f62f
     resources:
       requests:
         cpu: 10m
