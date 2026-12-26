@@ -59,7 +59,7 @@ spec:
     image:
       repository: ghcr.io/aetaric/checkrr
       pullPolicy: IfNotPresent
-      tag: 3.6.1-amd64@sha256:a2cbd2dfc908fb5620ef1f31e7a99cf9cc706efb1df5fb85e62a33c5d6efcbe3
+      tag: 3.7.0-amd64@sha256:e9eb56d1f9261cacbc7012ef4d03e142a1cd92cc76acd9cc0126ffb26dc04039
     service:
       main:
         ports:
