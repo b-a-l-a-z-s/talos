@@ -12,8 +12,8 @@ services:
     ports:
       - "7681:7681"
     environment:
-      TALOS_VERSION: v1.14.8
-      TALOSCTL_SHA256: cb13f4841d9c41763bf5e95a8a069bfac5d5e914bb99d4d0f3d53ce3b63a7ece
+      TALOS_VERSION: v1.15.0
+      TALOSCTL_SHA256: 609de34d0484df86edd70c75b6718e5de7260f11ca7b55cd68bc629d8fccd8da
       TALOSCONFIG_B64: "<base64 of the os:reader talosconfig>"
     volumes:
       - talosctl:/opt/talosctl

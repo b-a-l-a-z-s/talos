@@ -28,7 +28,7 @@ spec:
               type: RuntimeDefault
           initContainers:
             - name: defrag
-              image: ghcr.io/siderolabs/talosctl:v1.14.8@sha256:b57594815969e7dcd4e3bf59b4da39a23902217fdcc6f0cc1924dac17482883f
+              image: ghcr.io/siderolabs/talosctl:v1.15.0@sha256:b11cfd5c80686481e074072dfa07c4588336285be0de42dde7e67f047f857533
               args: ["--talosconfig", "/talos/talosconfig", "-n", "192.168.1.35", "-e", "192.168.1.35", "etcd", "defrag"]
               env:
                 - name: HOME
@@ -53,7 +53,7 @@ spec:
           containers:
             # Logs the size after the defrag
             - name: status
-              image: ghcr.io/siderolabs/talosctl:v1.14.8@sha256:b57594815969e7dcd4e3bf59b4da39a23902217fdcc6f0cc1924dac17482883f
+              image: ghcr.io/siderolabs/talosctl:v1.15.0@sha256:b11cfd5c80686481e074072dfa07c4588336285be0de42dde7e67f047f857533
               args: ["--talosconfig", "/talos/talosconfig", "-n", "192.168.1.35", "-e", "192.168.1.35", "etcd", "status"]
               env:
                 - name: HOME
