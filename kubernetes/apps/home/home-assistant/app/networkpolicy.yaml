@@ -105,6 +105,17 @@ spec:
     - Egress
   egress:
     - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: navidrome
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: navidrome
+              pod.name: main
+      ports:
+        - protocol: TCP
+          port: 4533
+    - to:
         - podSelector:
             matchLabels:
               cnpg.io/cluster: home-assistant-cnpg-main

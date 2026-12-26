@@ -10,6 +10,7 @@ configMapGenerator:
     namespace: navidrome
     files:
       - folder-playlists.sh
+      - remove-songs.sh
 generatorOptions:
   disableNameSuffixHash: true
 components:

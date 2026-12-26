@@ -81,6 +81,31 @@ spec:
                   enabled: false
                 startup:
                   enabled: false
+      # Moves songs marked in Home Assistant to Music/Deleted, see remove-songs.sh
+      remove-songs:
+        enabled: true
+        primary: false
+        type: CronJob
+        schedule: "10 * * * *"
+        backoffLimit: 1
+        activeDeadlineSeconds: 600
+        podSpec:
+          restartPolicy: Never
+          containers:
+            remove-songs:
+              enabled: true
+              primary: true
+              imageSelector: image
+              command: ["sh", "/scripts/remove-songs.sh"]
+              env:
+                ND_DATAFOLDER: /data
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
     persistence:
       data:
         size: 5Gi
@@ -90,6 +115,9 @@ spec:
               mountPath: /data
           folder-playlists:
             folder-playlists:
+              mountPath: /data
+          remove-songs:
+            remove-songs:
               mountPath: /data
         volsync:
           - name: b2
@@ -117,6 +145,16 @@ spec:
             folder-playlists:
               mountPath: /music
               readOnly: true
+      # The only place with write access to the music
+      music-rw:
+        enabled: true
+        type: nfs
+        server: 192.168.1.49
+        path: /mnt/main/Media/Music
+        mountPath: /music
+        targetSelector:
+          remove-songs:
+            remove-songs: {}
       folder-playlists-script:
         enabled: true
         type: configmap
@@ -127,6 +165,8 @@ spec:
         targetSelector:
           folder-playlists:
             folder-playlists: {}
+          remove-songs:
+            remove-songs: {}
     ingress:
       main:
         enabled: true
