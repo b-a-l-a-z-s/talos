@@ -1,6 +1,6 @@
 #!/bin/sh
 # Moves songs marked with the Remove button in Home Assistant to /music/Deleted, nothing is erased.
-# Marks are ratings: 1 star = Christine's button, 2 stars = Balazs's button.
+# Marks are ratings: 1 star = Christine's dashboard (only her music), 2 stars = Mobile dashboard (everyone's music).
 set -eu
 umask 007
 DB=$ND_DATAFOLDER/navidrome.db
@@ -26,7 +26,7 @@ for id in $ids; do
   root=$(q -readonly "$DB" "select l.path $FROM and m.id = '$id' limit 1")
   path=$(q -readonly "$DB" "select m.path $FROM and m.id = '$id' limit 1")
   rating=$(q -readonly "$DB" "select min(a.rating) $FROM and m.id = '$id'")
-  case $rating in 1) owner=Christine ;; *) owner=Balazs ;; esac
+  case $rating in 1) owner=Christine ;; *) owner=${root##*/} ;; esac
   src=$root/$path
   dst=$MUSIC/Deleted/$owner/$path
   if [ "$root" != "$MUSIC/$owner" ]; then
