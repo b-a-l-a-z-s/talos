@@ -54,9 +54,43 @@ spec:
                 ND_MUSICFOLDER: /music/Balazs
                 ND_SCANNER_SCHEDULE: "@every 1h"
                 ND_ENABLEINSIGHTSCOLLECTOR: false
+      # Makes a playlist for each new music folder, see folder-playlists.sh
+      folder-playlists:
+        enabled: true
+        primary: false
+        type: CronJob
+        schedule: "25 * * * *"
+        backoffLimit: 1
+        activeDeadlineSeconds: 600
+        podSpec:
+          restartPolicy: Never
+          containers:
+            folder-playlists:
+              enabled: true
+              primary: true
+              imageSelector: image
+              command: ["sh", "/scripts/folder-playlists.sh"]
+              env:
+                ND_DATAFOLDER: /data
+                ND_CACHEFOLDER: /tmp/cache
+                ND_MUSICFOLDER: /music/Balazs
+              probes:
+                liveness:
+                  enabled: false
+                readiness:
+                  enabled: false
+                startup:
+                  enabled: false
     persistence:
       data:
         size: 5Gi
+        targetSelector:
+          main:
+            main:
+              mountPath: /data
+          folder-playlists:
+            folder-playlists:
+              mountPath: /data
         volsync:
           - name: b2
             type: restic
@@ -74,6 +108,25 @@ spec:
         path: /mnt/main/Media/Music
         mountPath: /music
         readOnly: true
+        targetSelector:
+          main:
+            main:
+              mountPath: /music
+              readOnly: true
+          folder-playlists:
+            folder-playlists:
+              mountPath: /music
+              readOnly: true
+      folder-playlists-script:
+        enabled: true
+        type: configmap
+        objectName: navidrome-folder-playlists
+        expandObjectName: false
+        mountPath: /scripts
+        readOnly: true
+        targetSelector:
+          folder-playlists:
+            folder-playlists: {}
     ingress:
       main:
         enabled: true

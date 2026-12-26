@@ -64,3 +64,19 @@ spec:
           port: 53
         - protocol: TCP
           port: 53
+---
+# The folder playlist job only works on files, no network needed
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: navidrome-folder-playlists
+  namespace: navidrome
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: navidrome
+      app.kubernetes.io/name: navidrome
+      pod.name: folder-playlists
+  policyTypes:
+    - Ingress
+    - Egress

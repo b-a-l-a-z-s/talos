@@ -5,5 +5,12 @@ resources:
   - namespace.yaml
   - helm-release.yaml
   - networkpolicy.yaml
+configMapGenerator:
+  - name: navidrome-folder-playlists
+    namespace: navidrome
+    files:
+      - folder-playlists.sh
+generatorOptions:
+  disableNameSuffixHash: true
 components:
   - ../../../../components/backup/credentials
