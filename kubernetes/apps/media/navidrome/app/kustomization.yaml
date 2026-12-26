@@ -11,6 +11,10 @@ configMapGenerator:
     files:
       - folder-playlists.sh
       - remove-songs.sh
+    options:
+      annotations:
+        # The scripts use shell variables, Flux must not fill them in
+        kustomize.toolkit.fluxcd.io/substitute: disabled
 generatorOptions:
   disableNameSuffixHash: true
 components:
