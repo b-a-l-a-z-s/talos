@@ -96,6 +96,8 @@ spec:
                 LYCHEE_MAX_EXECUTION_TIME: "300"
                 # Passkey (WebAuthn) or API token only; set "false" to get password login back
                 DISABLE_BASIC_AUTH: "true"
+                # The theme below is made for the v7 interface
+                V8_ENABLED: "false"
       # Nextcloud tags -> Lychee albums, see sync.php
       sync:
         enabled: true
