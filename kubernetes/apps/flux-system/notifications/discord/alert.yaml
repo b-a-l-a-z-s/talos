@@ -138,6 +138,12 @@ spec:
       namespace: mosquitto
     - kind: HelmRelease
       name: "*"
+      namespace: music-assistant
+    - kind: HelmRelease
+      name: "*"
+      namespace: navidrome
+    - kind: HelmRelease
+      name: "*"
       namespace: nextcloud
     - kind: HelmRelease
       name: "*"

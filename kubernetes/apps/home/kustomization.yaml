@@ -12,4 +12,5 @@ resources:
   - nextcloud/ks.yaml
   - paperless-ngx/ks.yaml
   - mealie/ks.yaml
+  - music-assistant/ks.yaml
   - syncthing/ks.yaml

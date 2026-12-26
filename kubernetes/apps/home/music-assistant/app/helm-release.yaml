@@ -1,0 +1,110 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: music-assistant
+  namespace: music-assistant
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: app-template
+      version: 22.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  timeout: 20m
+  valuesFrom:
+    - kind: Secret
+      name: backup-credentials
+      valuesKey: S3URL
+      targetPath: credentials.s3.url
+    - kind: Secret
+      name: backup-credentials
+      valuesKey: BUCKET
+      targetPath: credentials.s3.bucket
+    - kind: Secret
+      name: backup-credentials
+      valuesKey: S3ID
+      targetPath: credentials.s3.accessKey
+    - kind: Secret
+      name: backup-credentials
+      valuesKey: S3KEY
+      targetPath: credentials.s3.secretKey
+    - kind: Secret
+      name: backup-credentials
+      valuesKey: S3KEY
+      targetPath: credentials.s3.encrKey
+  values:
+    global:
+      stopAll: false
+    TZ: Europe/Brussels
+    resources:
+      requests:
+        cpu: 10m
+        memory: 1Gi
+      limits:
+        memory: 4Gi
+    image:
+      repository: ghcr.io/music-assistant/server
+      pullPolicy: IfNotPresent
+      tag: 2.11.2@sha256:07fb767987d2589d797416bd5616b72c6f7833776becfeb35bff03117c2effdb
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
+    service:
+      main:
+        ports:
+          main:
+            port: 8095
+    workload:
+      main:
+        podSpec:
+          # Speaker discovery (mDNS) and audio streaming need the node's network; NetworkPolicies don't apply
+          hostNetwork: true
+          containers:
+            main:
+              probes:
+                liveness:
+                  type: http
+                  path: /info
+                readiness:
+                  type: http
+                  path: /info
+                startup:
+                  type: http
+                  path: /info
+    persistence:
+      data:
+        enabled: true
+        mountPath: /data
+        size: 10Gi
+        volsync:
+          - name: b2
+            type: restic
+            credentials: s3
+            dest:
+              enabled: true
+            src:
+              enabled: true
+              trigger:
+                schedule: 47 3 * * *
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: internal
+        integrations:
+          traefik:
+            enabled: true
+          certManager:
+            enabled: true
+            certificateIssuer: domain-0-le-prod
+          nginx:
+            enabled: false
+        hosts:
+          - host: ma.${DOMAIN_0}
+            paths:
+              - path: /
+                pathType: Prefix

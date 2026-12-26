@@ -143,3 +143,23 @@ spec:
               - 172.16.0.0/12
               - 100.64.0.0/10
               - 169.254.0.0/16
+---
+# Music Assistant runs on the node's network (ipBlock doesn't match the node)
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: home-assistant-music-assistant
+  namespace: home-assistant
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: home-assistant
+      app.kubernetes.io/name: home-assistant
+      pod.name: main
+  egress:
+    - toEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "8095"
+              protocol: TCP

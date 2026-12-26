@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: music-assistant
+  labels:
+    # Host networking
+    pod-security.kubernetes.io/enforce: privileged
