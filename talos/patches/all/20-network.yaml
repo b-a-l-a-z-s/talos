@@ -1,8 +1,8 @@
 apiVersion: v1alpha1
 kind: ResolverConfig
 nameservers:
-  - address: 1.1.1.1
-  - address: 8.8.8.8
+  - address: 9.9.9.9
+  - address: 149.112.112.112
 hostDNS:
   enabled: true
   forwardKubeDNSToHost: true

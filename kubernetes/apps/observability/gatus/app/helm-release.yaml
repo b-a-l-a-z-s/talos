@@ -111,12 +111,6 @@ spec:
                   success-threshold: 2
             # Ingress endpoints come from the sidecar; these are the extra, static ones.
             endpoints:
-              - name: Cloudflare (1.1.1.1)
-                group: Connectivity
-                url: icmp://1.1.1.1
-                interval: 1m
-                conditions:
-                  - "[CONNECTED] == true"
               - name: Google (8.8.8.8)
                 group: Connectivity
                 url: icmp://8.8.8.8

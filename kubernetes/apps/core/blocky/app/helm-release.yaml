@@ -30,12 +30,8 @@ spec:
         cpu: 10m
     # DoT so the router can't answer in place of the upstreams (ASUS 10.0.0.1 redirect)
     defaultUpstreams:
-      - tcp-tls:1.1.1.1:853
-      - tcp-tls:1.0.0.1:853
       - tcp-tls:9.9.9.9:853
       - tcp-tls:149.112.112.112:853
-      - tcp-tls:8.8.8.8:853
-      - tcp-tls:8.8.4.4:853
     upstreamTimeout: 2s
     service:
       dns:
@@ -65,12 +61,12 @@ spec:
           domain: dns01.clouddns.com
 
       forward:
-        enabled: false
-        primary: tls://1.1.1.1
-        secondary: tls://1.0.0.1
+        enabled: true
+        primary: tls://9.9.9.9
+        secondary: tls://149.112.112.112
         options:
           - name: tls_servername
-            value: cloudflare-dns.com
+            value: dns.quad9.net
 
     # CANNOT be defined in above yaml section
     queryLog:
