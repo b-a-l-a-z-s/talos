@@ -1,0 +1,21 @@
+---
+# LAN address for HA's own go2rtc: doorbell video and talking on the wall tablet
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-assistant-webrtc
+  namespace: home-assistant
+  annotations:
+    metallb.io/loadBalancerIPs: ${HOMEASSISTANT_IP}
+spec:
+  type: LoadBalancer
+  allocateLoadBalancerNodePorts: false
+  selector:
+    app.kubernetes.io/instance: home-assistant
+    app.kubernetes.io/name: home-assistant
+    pod.name: main
+  ports:
+    - name: webrtc-tcp
+      port: 18555
+      protocol: TCP
+      targetPort: 18555
