@@ -42,7 +42,7 @@ spec:
     - kind: Secret
       name: grafana-values
       valuesKey: GRAFANA_ADMIN_PWD
-      targetPath: workload.main.podSpec.containers.main.env.GF_SECURITY_ADMIN_PASSWORD
+      targetPath: secret.env-secrets.data.GF_SECURITY_ADMIN_PASSWORD
     - kind: Secret
       name: grafana-values
       valuesKey: GRAFANA_SECRET_KEY
