@@ -1,5 +1,5 @@
 ---
-# Prometheus has no login: only traefik-internal (Authentik), Grafana, Kromgo, homarr and its own namespace
+# Prometheus has no login: only traefik-internal (Authentik), Grafana, Kromgo, homarr, Home Assistant and its own namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -26,6 +26,13 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: homarr
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: home-assistant
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: home-assistant
+              pod.name: main
       ports:
         - protocol: TCP
           port: 9090
