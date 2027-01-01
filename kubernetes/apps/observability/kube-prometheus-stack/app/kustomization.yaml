@@ -17,4 +17,5 @@ resources:
   - temperatures-dashboard.yaml
   - apcupsd-exporter.yaml
   - ups-dashboard.yaml
+  - backups-dashboard.yaml
   - networkpolicy.yaml

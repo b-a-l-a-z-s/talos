@@ -1,0 +1,130 @@
+---
+# Grafana "Backups" dashboard (VolSync + CNPG), picked up by Grafana's sidecar.
+# VolSync exports no last-sync time: it is derived from the sync counter (about 5 min accurate).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backups-grafana-dashboard
+  namespace: kube-prometheus-stack
+  labels:
+    grafana_dashboard: "1"
+data:
+  backups.json: |
+    {
+      "title": "Backups",
+      "uid": "backups",
+      "tags": ["backup", "volsync", "cnpg"],
+      "schemaVersion": 39,
+      "version": 1,
+      "editable": true,
+      "timezone": "browser",
+      "time": { "from": "now-14d", "to": "now" },
+      "refresh": "5m",
+      "graphTooltip": 0,
+      "panels": [
+        {
+          "id": 1, "type": "stat", "title": "Apps backed up (VolSync)",
+          "description": "Apps with a successful VolSync backup in the last 26 hours",
+          "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [ { "refId": "A", "instant": true, "legendFormat": "{{ok}} of {{total}}", "expr": "(count(sum by (obj_namespace, obj_name) (volsync_sync_duration_seconds_count{role=\"source\"})) - (count(sum by (obj_namespace, obj_name) (increase(volsync_sync_duration_seconds_count{role=\"source\"}[26h])) > 0) or vector(0))) * on () group_left (ok) count_values(\"ok\", count(sum by (obj_namespace, obj_name) (increase(volsync_sync_duration_seconds_count{role=\"source\"}[26h])) > 0) or vector(0)) * on () group_left (total) count_values(\"total\", count(sum by (obj_namespace, obj_name) (volsync_sync_duration_seconds_count{role=\"source\"})))" } ],
+          "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "background", "graphMode": "none", "textMode": "name", "justifyMode": "center" },
+          "fieldConfig": { "defaults": { "noValue": "No data", "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] } }, "overrides": [] }
+        },
+        {
+          "id": 2, "type": "stat", "title": "Databases backed up (CNPG)",
+          "description": "Databases with a good backup in the last 26 hours",
+          "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [ { "refId": "A", "instant": true, "legendFormat": "{{ok}} of {{total}}", "expr": "(count(max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)) - (count(time() - max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp) < 26 * 3600) or vector(0))) * on () group_left (ok) count_values(\"ok\", count(time() - max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp) < 26 * 3600) or vector(0)) * on () group_left (total) count_values(\"total\", count(max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)))" } ],
+          "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "background", "graphMode": "none", "textMode": "name", "justifyMode": "center" },
+          "fieldConfig": { "defaults": { "noValue": "No data", "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] } }, "overrides": [] }
+        },
+        {
+          "id": 3, "type": "stat", "title": "Failures now",
+          "description": "Failed VolSync jobs, VolSync apps out of sync, and databases whose newest backup failed",
+          "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [ { "refId": "A", "instant": true, "expr": "(count(max by (namespace, job_name) (kube_job_status_failed{job_name=~\"volsync-src-.*\"}) > 0) or vector(0)) + (count(max by (obj_namespace, obj_name) (volsync_volume_out_of_sync{role=\"source\"}) == 1) or vector(0)) + (count(max by (namespace) (barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp) > max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)) or vector(0))" } ],
+          "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center" },
+          "fieldConfig": { "defaults": { "noValue": "No data", "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] } }, "overrides": [] }
+        },
+        {
+          "id": 4, "type": "stat", "title": "Oldest database backup",
+          "description": "Age of the newest backup of the database that has waited longest",
+          "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [ { "refId": "A", "instant": true, "expr": "time() - min(max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp))" } ],
+          "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center" },
+          "fieldConfig": { "defaults": { "unit": "s", "decimals": 1, "noValue": "No data", "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 93600 } ] } }, "overrides": [] }
+        },
+        {
+          "id": 5, "type": "table", "title": "Apps (VolSync)",
+          "description": "Last backup is accurate to about 5 minutes and looks back 3 days",
+          "gridPos": { "h": 20, "w": 12, "x": 0, "y": 5 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [
+            { "refId": "A", "instant": true, "format": "table", "expr": "sum by (obj_namespace, obj_name) (increase(volsync_sync_duration_seconds_count{role=\"source\"}[26h])) > bool 0" },
+            { "refId": "B", "instant": true, "format": "table", "expr": "1000 * max by (obj_namespace, obj_name) (max_over_time(((changes(volsync_sync_duration_seconds_count{role=\"source\"}[6m]) > 0) * 0 + time())[3d:5m]))" },
+            { "refId": "C", "instant": true, "format": "table", "expr": "sum by (obj_namespace, obj_name) (increase(volsync_sync_duration_seconds_sum{role=\"source\"}[26h])) / (sum by (obj_namespace, obj_name) (increase(volsync_sync_duration_seconds_count{role=\"source\"}[26h])) > 0)" }
+          ],
+          "transformations": [
+            { "id": "merge", "options": {} },
+            { "id": "organize", "options": { "excludeByName": { "Time": true, "obj_namespace": true }, "indexByName": { "obj_name": 0, "Value #A": 1, "Value #B": 2, "Value #C": 3 }, "renameByName": { "obj_name": "Backup", "Value #A": "Last 26 h", "Value #B": "Last backup", "Value #C": "Took" } } }
+          ],
+          "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Last 26 h", "desc": false } ] },
+          "fieldConfig": {
+            "defaults": { "custom": { "align": "auto", "filterable": false } },
+            "overrides": [
+              { "matcher": { "id": "byName", "options": "Last 26 h" }, "properties": [
+                { "id": "custom.width", "value": 90 },
+                { "id": "custom.cellOptions", "value": { "type": "color-text" } },
+                { "id": "mappings", "value": [ { "type": "value", "options": { "0": { "text": "MISSING", "color": "red" }, "1": { "text": "OK", "color": "green" } } } ] }
+              ] },
+              { "matcher": { "id": "byName", "options": "Last backup" }, "properties": [ { "id": "unit", "value": "dateTimeFromNow" } ] },
+              { "matcher": { "id": "byName", "options": "Took" }, "properties": [ { "id": "unit", "value": "s" }, { "id": "decimals", "value": 0 }, { "id": "custom.width", "value": 90 } ] }
+            ]
+          }
+        },
+        {
+          "id": 6, "type": "table", "title": "Databases (CNPG)",
+          "description": "Restore from: the oldest moment the database can be restored to",
+          "gridPos": { "h": 20, "w": 12, "x": 12, "y": 5 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [
+            { "refId": "A", "instant": true, "format": "table", "expr": "(time() - max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)) < bool 93600" },
+            { "refId": "B", "instant": true, "format": "table", "expr": "1000 * max by (namespace) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)" },
+            { "refId": "C", "instant": true, "format": "table", "expr": "1000 * max by (namespace) (barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp)" },
+            { "refId": "D", "instant": true, "format": "table", "expr": "1000 * max by (namespace) (barman_cloud_cloudnative_pg_io_first_recoverability_point)" }
+          ],
+          "transformations": [
+            { "id": "merge", "options": {} },
+            { "id": "organize", "options": { "excludeByName": { "Time": true }, "indexByName": { "namespace": 0, "Value #A": 1, "Value #B": 2, "Value #C": 3, "Value #D": 4 }, "renameByName": { "namespace": "Database", "Value #A": "Last 26 h", "Value #B": "Last backup", "Value #C": "Last failure", "Value #D": "Restore from" } } }
+          ],
+          "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Last 26 h", "desc": false } ] },
+          "fieldConfig": {
+            "defaults": { "custom": { "align": "auto", "filterable": false } },
+            "overrides": [
+              { "matcher": { "id": "byName", "options": "Last 26 h" }, "properties": [
+                { "id": "custom.width", "value": 90 },
+                { "id": "custom.cellOptions", "value": { "type": "color-text" } },
+                { "id": "mappings", "value": [ { "type": "value", "options": { "0": { "text": "MISSING", "color": "red" }, "1": { "text": "OK", "color": "green" } } } ] }
+              ] },
+              { "matcher": { "id": "byRegexp", "options": "Last backup|Last failure|Restore from" }, "properties": [
+                { "id": "unit", "value": "dateTimeFromNow" },
+                { "id": "mappings", "value": [ { "type": "value", "options": { "0": { "text": "Never" } } } ] }
+              ] }
+            ]
+          }
+        },
+        {
+          "id": 7, "type": "timeseries", "title": "VolSync backup duration",
+          "description": "Average duration over the previous 24 hours, per app",
+          "gridPos": { "h": 12, "w": 24, "x": 0, "y": 25 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [ { "refId": "A", "legendFormat": "{{obj_name}}", "interval": "1h", "expr": "sum by (obj_name) (increase(volsync_sync_duration_seconds_sum{role=\"source\"}[24h])) / (sum by (obj_name) (increase(volsync_sync_duration_seconds_count{role=\"source\"}[24h])) > 0)" } ],
+          "fieldConfig": { "defaults": { "unit": "s", "min": 0, "custom": { "lineWidth": 1, "fillOpacity": 0, "showPoints": "never" } }, "overrides": [] },
+          "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"], "sortBy": "Last *", "sortDesc": true }, "tooltip": { "mode": "single" } }
+        }
+      ]
+    }
